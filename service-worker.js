@@ -1,7 +1,6 @@
-const CACHE_NAME = "guitar-lab-v12";
+const CACHE_NAME = "guitar-lab-v13";
 const APP_SHELL = [
   "./",
-  "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
@@ -43,13 +42,15 @@ self.addEventListener("fetch", event => {
   event.respondWith(
     fetch(request)
       .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        if (response.ok && !response.redirected) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(request).then(cached => {
         if (cached) return cached;
-        if (request.mode === "navigate") return caches.match("./index.html");
+        if (request.mode === "navigate") return caches.match("./");
         return Response.error();
       }))
   );

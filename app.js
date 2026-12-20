@@ -395,13 +395,6 @@ function degreeNote(root, degree) {
   return transpose(root, DEGREE_INTERVALS[degree]);
 }
 
-function firstFretInRange(targetNote, openNote, start, end) {
-  for (let fret = start; fret <= end; fret += 1) {
-    if (noteAt(openNote, fret) === targetNote) return fret;
-  }
-  return null;
-}
-
 function mapKey(stringLabel, fret) {
   return `${stringLabel}:${fret}`;
 }

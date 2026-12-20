@@ -3,7 +3,7 @@
   "short_name": "Guitar Lab",
   "description": "Interactive worship electric guitar practice app for key, scale, CAGED shapes, riffs, power chords, and MainStage tones.",
   "id": "/",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
@@ -35,13 +35,13 @@
     {
       "name": "Scale Lab",
       "short_name": "Scale",
-      "url": "./index.html#scale",
+      "url": "./#scale",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Power Chords",
       "short_name": "Power",
-      "url": "./index.html#power",
+      "url": "./#power",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
